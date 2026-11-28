@@ -1,6 +1,6 @@
 BINARY := shellector
 BIN_DIR := bin
-PREFIX := /bin
+PREFIX ?= $(if $(filter Darwin,$(shell uname -s)),/usr/local/bin,/bin)
 
 .PHONY: all build test install clean
 
@@ -14,7 +14,8 @@ test:
 	go test ./...
 
 install: build
-	install -Dm755 $(BIN_DIR)/$(BINARY) $(DESTDIR)$(PREFIX)/$(BINARY)
+	install -d "$(DESTDIR)$(PREFIX)"
+	install -m755 $(BIN_DIR)/$(BINARY) "$(DESTDIR)$(PREFIX)/$(BINARY)"
 
 clean:
 	rm -rf $(BIN_DIR)

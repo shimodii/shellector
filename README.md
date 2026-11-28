@@ -1,6 +1,6 @@
 # shellector
 
-`shellector` is an interactive Linux CLI for browsing and managing SSH hosts.
+`shellector` is an interactive CLI for Linux and macOS that lets you browse and manage SSH hosts.
 It reads `~/.ssh/config`, provides live search and keyboard navigation, and
 starts the system SSH client for the selected host.
 
@@ -18,11 +18,15 @@ starts the system SSH client for the selected host.
 
 ## Build and install
 
+Install Go 1.22 or newer and build on the machine where you plan to run
+Shellector. A Linux executable cannot run on macOS.
+
 ```sh
 make
 ```
 
-The executable is written to `bin/shellector`. To install it into `/bin`:
+Run the executable from the repository with `./bin/shellector`. To install it
+into `/usr/local/bin` on macOS or `/bin` on Linux:
 
 ```sh
 sudo make install
